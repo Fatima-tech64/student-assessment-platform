@@ -10,6 +10,9 @@ const apiProxy = {
 
 export default defineConfig({
   plugins: [react()],
+  // Relative asset URLs keep the static build working at a domain root as well
+  // as under a deployment sub-path (for example /student-assessment/).
+  base: './',
   server: { port: 5173, open: false, proxy: apiProxy },
   preview: { port: 4173, proxy: apiProxy },
 })

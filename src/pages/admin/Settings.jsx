@@ -499,7 +499,7 @@ export default function Settings() {
                 </div>
                 <div className="settings-panel__body">
                   <div className="role-matrix-wrap">
-                    <table className="role-matrix">
+                    <table className="role-matrix mobile-stack-table">
                       <thead>
                         <tr>
                           <th>Role</th>
@@ -511,12 +511,12 @@ export default function Settings() {
                       <tbody>
                         {roles.map((role) => (
                           <tr key={role.role}>
-                            <td>
+                            <td className="mobile-stack-table__primary">
                               <strong>{role.role}</strong>
                               <span>{role.description}</span>
                             </td>
-                            <td>{role.users}</td>
-                            <td>
+                            <td data-label="Users">{role.users}</td>
+                            <td data-label="MFA">
                               {role.role === 'Student' ? (
                                 <span className="chip">Optional</span>
                               ) : (
@@ -527,7 +527,7 @@ export default function Settings() {
                               )}
                             </td>
                             {permissionColumns.map((column) => (
-                              <td key={column.id}>
+                              <td key={column.id} data-label={column.label}>
                                 <label className="permission-check">
                                   <input
                                     type="checkbox"

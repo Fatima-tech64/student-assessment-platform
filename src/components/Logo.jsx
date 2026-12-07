@@ -19,7 +19,7 @@ export default function Logo({
   if (full) {
     return (
       <span className={`brand-logo brand-logo--full ${className}`.trim()} role="img" aria-label="Sunrise IT Education">
-        <img className="brand-full-logo" src="/brand/sunrise-it-education.png" alt="" draggable="false" />
+        <img className="brand-full-logo" src={`${import.meta.env.BASE_URL}brand/sunrise-it-education.png`} alt="" draggable="false" />
       </span>
     )
   }
@@ -36,7 +36,7 @@ export default function Logo({
     >
       <img
         className="brand-mark"
-        src="/brand/sunrise-mark.png"
+        src={`${import.meta.env.BASE_URL}brand/sunrise-mark.png`}
         alt=""
         aria-hidden="true"
         draggable="false"

@@ -282,7 +282,7 @@ export default function Tests() {
             />
           ) : (
             <div className="table-wrap">
-              <table className="data-table archived-tests-table">
+              <table className="data-table archived-tests-table mobile-stack-table">
                 <thead>
                   <tr>
                     <th>Test</th>
@@ -296,7 +296,7 @@ export default function Tests() {
                 <tbody>
                   {filtered.map((test) => (
                     <tr key={test.id}>
-                      <td>
+                      <td className="mobile-stack-table__primary">
                         <div className="test-title-cell">
                           <span className="test-title-cell__bar" style={{ background: test.accent }} />
                           <div>
@@ -305,13 +305,13 @@ export default function Tests() {
                           </div>
                         </div>
                       </td>
-                      <td>
+                      <td data-label="Level & subject">
                         <span className="cell-title" style={{ fontWeight: 500 }}>{formatLevelSubject(test.level, test.subject)}</span>
                       </td>
-                      <td><StatusBadge status={test.status} /></td>
-                      <td>{test.questions}</td>
-                      <td>{formatArchivedAt(test.archivedAt)}</td>
-                      <td>
+                      <td data-label="Previous status"><StatusBadge status={test.status} /></td>
+                      <td data-label="Questions">{test.questions}</td>
+                      <td data-label="Archived">{formatArchivedAt(test.archivedAt)}</td>
+                      <td className="mobile-stack-table__actions">
                         <div className="row-actions archived-actions">
                           <button type="button" className="btn btn--outline btn--sm" onClick={() => restoreTest(test)}>
                             <ArchiveRestore size={14} /> Restore
@@ -445,7 +445,7 @@ export default function Tests() {
           </div>
         ) : (
           <div className="table-wrap">
-            <table className="data-table">
+            <table className="data-table mobile-stack-table">
               <thead>
                 <tr>
                   <th>Test</th>
@@ -461,7 +461,7 @@ export default function Tests() {
               <tbody>
                 {filtered.map((test) => (
                   <tr key={test.id}>
-                    <td>
+                    <td className="mobile-stack-table__primary">
                       <div className="test-title-cell">
                         <span className="test-title-cell__bar" style={{ background: test.accent }} />
                         <div>
@@ -470,18 +470,18 @@ export default function Tests() {
                         </div>
                       </div>
                     </td>
-                    <td>
+                    <td data-label="Level & subject">
                       <span className="cell-title" style={{ fontWeight: 500 }}>{formatLevelSubject(test.level, test.subject)}</span>
                     </td>
-                    <td>
+                    <td data-label="Window">
                       <span className="cell-title" style={{ fontWeight: 500 }}>{test.startDate}</span>
                       <span className="cell-sub">{test.startTime !== '—' ? `${test.startTime} → ${test.endTime}` : 'Not scheduled'}</span>
                     </td>
-                    <td>{test.questions}</td>
-                    <td>{test.attempted}/{test.assigned || '—'}</td>
-                    <td>{test.avgScore ? `${test.avgScore}%` : '—'}</td>
-                    <td><StatusBadge status={test.status} /></td>
-                    <td>
+                    <td data-label="Questions">{test.questions}</td>
+                    <td data-label="Assigned">{test.attempted}/{test.assigned || '—'}</td>
+                    <td data-label="Average">{test.avgScore ? `${test.avgScore}%` : '—'}</td>
+                    <td data-label="Status"><StatusBadge status={test.status} /></td>
+                    <td className="mobile-stack-table__actions">
                       <div className="row-actions">
                         <button type="button" className="icon-btn" onClick={() => navigate(`/admin/tests/${test.id}`)} aria-label="Open test"><Eye size={15} /></button>
                         <button type="button" className="icon-btn" onClick={() => navigate(`/admin/tests/${test.id}/edit`)} aria-label="Edit test"><PenLine size={15} /></button>

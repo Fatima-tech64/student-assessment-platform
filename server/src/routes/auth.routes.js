@@ -126,7 +126,11 @@ authRouter.post(
     user.lastLoginAt = new Date()
     await user.save()
 
-    if (user.role === 'admin' && !env.demoMode) {
+    // Local development and the in-memory demo run without a second factor.
+    // Production and the automated test environment still enforce admin MFA.
+    const demoMfaBypass = env.demoMode || env.isDevelopment
+
+    if (user.role === 'admin' && !demoMfaBypass) {
       if (user.mfaEnabled) {
         const { expiresAt } = await createChallenge(user, req, res, { type: 'mfa' })
         return res.status(200).json({
@@ -159,7 +163,7 @@ authRouter.post(
       data: {
         user: user.toSafeJSON(),
         session: { id: session._id.toString(), expiresAt, idleExpiresAt },
-        mfaBypassed: user.role === 'admin' && env.demoMode,
+        mfaBypassed: user.role === 'admin' && demoMfaBypass,
       },
       requestId: req.id,
     })

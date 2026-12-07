@@ -665,7 +665,7 @@ export default function QuestionBank() {
           />
         ) : (
           <div className="table-wrap">
-            <table className="data-table question-table">
+            <table className="data-table question-table mobile-stack-table">
               <thead>
                 <tr>
                   <th className="cell-check">
@@ -701,7 +701,7 @@ export default function QuestionBank() {
                       <td className="cell-check">
                         <input type="checkbox" checked={selected.includes(question.id)} onChange={() => toggleSelected(question.id)} aria-label={`Select question ${question.id}`} />
                       </td>
-                      <td>
+                      <td className="mobile-stack-table__primary">
                         <div className="question-cell">
                           <span className={`type-icon type-icon--${meta.tone}`}><TypeIcon size={14} /></span>
                           <div>
@@ -712,14 +712,14 @@ export default function QuestionBank() {
                           </div>
                         </div>
                       </td>
-                      <td className="question-level-cell">
+                      <td className="question-level-cell mobile-stack-table__primary" data-label="Level · Topic">
                         <span className="cell-title" style={{ fontWeight: 500 }}>{levelLabelFor(question)}</span>
                         <span className="cell-sub">
                           {question.topic}
                           {question.subject && question.subject !== question.course ? ` · ${question.subject}` : ''}
                         </span>
                       </td>
-                      <td className="question-difficulty-cell">
+                      <td className="question-difficulty-cell" data-label="Difficulty">
                         <span className="level-pill">
                           <span
                             style={{
@@ -734,12 +734,12 @@ export default function QuestionBank() {
                           {difficultyFor(question)}
                         </span>
                       </td>
-                      <td>
+                      <td data-label="Marks">
                         <span className="cell-score">+{question.marks} <small>{question.negative ? `−${question.negative}` : 'no neg.'}</small></span>
                       </td>
-                      <td>{question.usage ? <span className="usage-count">{question.usage} {question.usage === 1 ? 'test' : 'tests'}</span> : <span className="text-muted">Unused</span>}</td>
-                      <td><StatusBadge status={question.status} /></td>
-                      <td>
+                      <td data-label="Used in">{question.usage ? <span className="usage-count">{question.usage} {question.usage === 1 ? 'test' : 'tests'}</span> : <span className="text-muted">Unused</span>}</td>
+                      <td data-label="Status"><StatusBadge status={question.status} /></td>
+                      <td className="mobile-stack-table__actions">
                         <div className="row-actions">
                           <button type="button" className="icon-btn" onClick={() => setPreview(question)} aria-label="Preview question"><Eye size={15} /></button>
                           <button type="button" className="icon-btn" onClick={() => openEdit(question)} aria-label="Edit question"><PenLine size={15} /></button>

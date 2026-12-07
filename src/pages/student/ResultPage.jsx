@@ -238,7 +238,7 @@ export default function ResultPage() {
       ) : (
         <>
       <div className="result-print-brand">
-        <img src="/brand/sunrise-mark.png" alt="Sunrise Cyber Security" />
+        <img src={`${import.meta.env.BASE_URL}brand/sunrise-mark.png`} alt="Sunrise Cyber Security" />
         <div>
           <strong>sunrise<span>.</span></strong>
           <small>CYBER SECURITY</small>

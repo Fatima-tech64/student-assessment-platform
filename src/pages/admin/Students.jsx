@@ -516,7 +516,7 @@ export default function Students() {
           />
         ) : view === 'list' ? (
           <div className="table-wrap">
-            <table className="data-table students-table">
+            <table className="data-table students-table mobile-stack-table">
               <thead>
                 <tr>
                   <th className="cell-check">
@@ -542,7 +542,7 @@ export default function Students() {
                         aria-label={`Select ${student.name}`}
                       />
                     </td>
-                    <td>
+                    <td className="mobile-stack-table__primary">
                       <button type="button" className="cell-identity cell-identity--button" onClick={() => setProfileId(student.id)}>
                         <Avatar name={student.name} initials={student.initials} color={student.color} size="sm" />
                         <span className="cell-identity__copy">
@@ -551,14 +551,14 @@ export default function Students() {
                         </span>
                       </button>
                     </td>
-                    <td>
+                    <td data-label="Level">
                       <span className="cell-title" style={{ fontWeight: 500 }}>
                         {batchLabel(student.batchId)}
                       </span>
                       <span className="cell-sub">{student.id}</span>
                     </td>
-                    <td>{student.course}</td>
-                    <td>
+                    <td data-label="Course">{student.course}</td>
+                    <td data-label="Average">
                       {student.attempts ? (
                         <div className="score-cell">
                           <span className="cell-score">{student.avgScore}%</span>
@@ -568,9 +568,9 @@ export default function Students() {
                         <span className="text-muted">—</span>
                       )}
                     </td>
-                    <td>{student.lastActive}</td>
-                    <td><StatusBadge status={student.status} /></td>
-                    <td>
+                    <td data-label="Last active">{student.lastActive}</td>
+                    <td data-label="Status"><StatusBadge status={student.status} /></td>
+                    <td className="mobile-stack-table__actions">
                       <div className="row-actions table-menu-wrap" onClick={(event) => event.stopPropagation()}>
                         <button type="button" className="icon-btn" onClick={() => setProfileId(student.id)} aria-label={`View ${student.name}`}>
                           <Eye size={15} />

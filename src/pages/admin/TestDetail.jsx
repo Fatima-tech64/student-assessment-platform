@@ -481,16 +481,16 @@ export default function TestDetail() {
                 </div>
                 {testResults.length ? (
                   <div className="table-wrap">
-                    <table className="data-table">
+                    <table className="data-table mobile-stack-table">
                       <thead><tr><th>Student</th><th>Score</th><th>Duration</th><th>Integrity</th><th>Status</th></tr></thead>
                       <tbody>
                         {testResults.map((result) => (
                           <tr key={result.id}>
-                            <td><div className="cell-identity"><Avatar name={result.student} initials={result.initials} color={result.color} size="xs" /><div><span className="cell-title">{result.student}</span><span className="cell-sub">{result.batch}</span></div></div></td>
-                            <td><span className="cell-score">{result.percent}% <small>{result.score}/{result.total}</small></span></td>
-                            <td>{result.duration}</td>
-                            <td>{result.integrity.tabSwitches + result.integrity.fullscreenExits > 2 ? <StatusBadge status="Flagged" /> : <span className="chip chip--lime">Clean</span>}</td>
-                            <td><StatusBadge status={result.status} /></td>
+                            <td className="mobile-stack-table__primary"><div className="cell-identity"><Avatar name={result.student} initials={result.initials} color={result.color} size="xs" /><div><span className="cell-title">{result.student}</span><span className="cell-sub">{result.batch}</span></div></div></td>
+                            <td data-label="Score"><span className="cell-score">{result.percent}% <small>{result.score}/{result.total}</small></span></td>
+                            <td data-label="Duration">{result.duration}</td>
+                            <td data-label="Integrity">{result.integrity.tabSwitches + result.integrity.fullscreenExits > 2 ? <StatusBadge status="Flagged" /> : <span className="chip chip--lime">Clean</span>}</td>
+                            <td data-label="Status"><StatusBadge status={result.status} /></td>
                           </tr>
                         ))}
                       </tbody>

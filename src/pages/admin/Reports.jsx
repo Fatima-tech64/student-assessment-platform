@@ -603,7 +603,7 @@ export default function Reports() {
 
           {view === 'overall' && (
             <div className="table-wrap">
-              <table className="data-table">
+              <table className="data-table mobile-stack-table report-table report-table--overall">
                 <thead>
                   <tr>
                     <th>Student</th>
@@ -618,24 +618,24 @@ export default function Reports() {
                 <tbody>
                   {filteredResults.map((result) => (
                     <tr key={result.id}>
-                      <td>
+                      <td className="mobile-stack-table__primary">
                         <div className="cell-identity">
                           <Avatar name={result.student} initials={result.initials} color={result.color} size="sm" />
                           <div><span className="cell-title">{result.student}</span><span className="cell-sub">{result.batch}</span></div>
                         </div>
                       </td>
-                      <td><span className="cell-title" style={{ fontWeight: 500, maxWidth: 240 }}>{result.test}</span><span className="cell-sub">{result.submissionType} · attempt {result.attempt}</span></td>
-                      <td><span className="cell-score">{result.percent}% <small>{result.score}/{result.total}</small></span></td>
-                      <td>
+                      <td data-label="Test"><span className="cell-title" style={{ fontWeight: 500, maxWidth: 240 }}>{result.test}</span><span className="cell-sub">{result.submissionType} · attempt {result.attempt}</span></td>
+                      <td data-label="Score"><span className="cell-score">{result.percent}% <small>{result.score}/{result.total}</small></span></td>
+                      <td data-label="Integrity">
                         {result.integrity.tabSwitches + result.integrity.fullscreenExits > 2 ? (
                           <StatusBadge status="Flagged" />
                         ) : (
                           <span className="chip chip--lime"><ShieldCheck size={10} /> Clean</span>
                         )}
                       </td>
-                      <td><span className="cell-title" style={{ fontWeight: 500 }}>{result.submittedAt.split(',')[0]}</span><span className="cell-sub">{result.duration}</span></td>
-                      <td><StatusBadge status={result.status} /></td>
-                      <td>
+                      <td data-label="Submitted"><span className="cell-title" style={{ fontWeight: 500 }}>{result.submittedAt.split(',')[0]}</span><span className="cell-sub">{result.duration}</span></td>
+                      <td data-label="Status"><StatusBadge status={result.status} /></td>
+                      <td className="mobile-stack-table__actions">
                         <button type="button" className="icon-btn" onClick={() => setResultDrawer(result)} aria-label={`Open ${result.student} report`}><ChevronRight size={15} /></button>
                       </td>
                     </tr>
@@ -648,23 +648,23 @@ export default function Reports() {
 
           {view === 'student' && (
             <div className="table-wrap">
-              <table className="data-table">
+              <table className="data-table mobile-stack-table report-table report-table--student">
                 <thead><tr><th>Student</th><th>Level</th><th>Attempts</th><th>Average</th><th>Best</th><th>Latest</th><th>Status</th></tr></thead>
                 <tbody>
                   {studentRows.map((row) => (
                     <tr key={row.studentId || row.student}>
-                      <td>
+                      <td className="mobile-stack-table__primary">
                         <div className="cell-identity">
                           <Avatar name={row.student} initials={row.initials} color={row.color} size="sm" />
                           <div><span className="cell-title">{row.student}</span><span className="cell-sub">{row.test}</span></div>
                         </div>
                       </td>
-                      <td>{row.batch}</td>
-                      <td>{row.attempts}</td>
-                      <td><span className="cell-score">{row.percent}%</span></td>
-                      <td>{row.best}%</td>
-                      <td><span className="cell-title" style={{ fontWeight: 500 }}>{row.submittedAt?.split(',')[0]}</span></td>
-                      <td><StatusBadge status={row.status} /></td>
+                      <td data-label="Level">{row.batch}</td>
+                      <td data-label="Attempts">{row.attempts}</td>
+                      <td data-label="Average"><span className="cell-score">{row.percent}%</span></td>
+                      <td data-label="Best">{row.best}%</td>
+                      <td data-label="Latest"><span className="cell-title" style={{ fontWeight: 500 }}>{row.submittedAt?.split(',')[0]}</span></td>
+                      <td data-label="Status"><StatusBadge status={row.status} /></td>
                     </tr>
                   ))}
                 </tbody>
@@ -675,18 +675,18 @@ export default function Reports() {
 
           {view === 'test' && (
             <div className="table-wrap">
-              <table className="data-table">
+              <table className="data-table mobile-stack-table report-table report-table--test">
                 <thead><tr><th>Test</th><th>Subject</th><th>Assigned</th><th>Attempted</th><th>Average</th><th>Pass rate</th><th>Status</th></tr></thead>
                 <tbody>
                   {testRows.map((test) => (
                     <tr key={test.id}>
-                      <td><span className="cell-title">{test.title}</span><span className="cell-sub">{test.id} · {test.level}</span></td>
-                      <td>{test.subject}</td>
-                      <td>{test.assigned}</td>
-                      <td>{test.attempted}</td>
-                      <td>{test.average ? `${test.average}%` : '—'}</td>
-                      <td>{test.passRate ? `${test.passRate}%` : '—'}</td>
-                      <td><StatusBadge status={test.status} /></td>
+                      <td className="mobile-stack-table__primary"><span className="cell-title">{test.title}</span><span className="cell-sub">{test.id} · {test.level}</span></td>
+                      <td data-label="Subject">{test.subject}</td>
+                      <td data-label="Assigned">{test.assigned}</td>
+                      <td data-label="Attempted">{test.attempted}</td>
+                      <td data-label="Average">{test.average ? `${test.average}%` : '—'}</td>
+                      <td data-label="Pass rate">{test.passRate ? `${test.passRate}%` : '—'}</td>
+                      <td data-label="Status"><StatusBadge status={test.status} /></td>
                     </tr>
                   ))}
                 </tbody>
@@ -697,18 +697,18 @@ export default function Reports() {
 
           {view === 'batch' && (
             <div className="table-wrap">
-              <table className="data-table">
+              <table className="data-table mobile-stack-table report-table report-table--batch">
                 <thead><tr><th>Level</th><th>Course</th><th>Students</th><th>Attempts</th><th>Average</th><th>Pass rate</th><th>Completion</th></tr></thead>
                 <tbody>
                   {batchRows.map((batch) => (
                     <tr key={batch.id}>
-                      <td><span className="cell-title">{batch.name}</span><span className="cell-sub">{batch.id} · {batch.mentor}</span></td>
-                      <td>{batch.course}</td>
-                      <td>{batch.students}</td>
-                      <td>{batch.attempts}</td>
-                      <td>{batch.avgScore}%</td>
-                      <td>{batch.passRate}%</td>
-                      <td><div className="score-cell"><ProgressBar value={batch.completion} color={batch.color} height={4} /><span className="cell-sub">{batch.completion}%</span></div></td>
+                      <td className="mobile-stack-table__primary"><span className="cell-title">{batch.name}</span><span className="cell-sub">{batch.id} · {batch.mentor}</span></td>
+                      <td data-label="Course">{batch.course}</td>
+                      <td data-label="Students">{batch.students}</td>
+                      <td data-label="Attempts">{batch.attempts}</td>
+                      <td data-label="Average">{batch.avgScore}%</td>
+                      <td data-label="Pass rate">{batch.passRate}%</td>
+                      <td data-label="Completion"><div className="score-cell"><ProgressBar value={batch.completion} color={batch.color} height={4} /><span className="cell-sub">{batch.completion}%</span></div></td>
                     </tr>
                   ))}
                 </tbody>
@@ -861,7 +861,7 @@ export default function Reports() {
         <div className="report-sheet">
           <header className="report-sheet__head">
             <div className="report-sheet__brand">
-              <img className="report-sheet__logo" src="/brand/sunrise-mark.png" alt="Sunrise Cyber Security" />
+              <img className="report-sheet__logo" src={`${import.meta.env.BASE_URL}brand/sunrise-mark.png`} alt="Sunrise Cyber Security" />
               <div><strong>sunrise<span>.</span></strong><small>CYBER SECURITY</small></div>
             </div>
             <div className="report-sheet__meta">

@@ -513,10 +513,10 @@ export function Input({ label, hint, error, id, className = '', icon: Icon, ...p
   )
 }
 
-export function Table({ children, className = '', ...props }) {
+export function Table({ children, className = '', tableClassName = '', ...props }) {
   return (
     <div className={`ui-table-wrap ${className}`.trim()}>
-      <table className="ui-table" {...props}>
+      <table className={`ui-table ${tableClassName}`.trim()} {...props}>
         {children}
       </table>
     </div>

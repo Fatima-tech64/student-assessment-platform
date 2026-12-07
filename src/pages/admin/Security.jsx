@@ -536,19 +536,19 @@ export default function Security() {
             </div>
           </div>
           <div className="table-wrap">
-            <table className="data-table">
+            <table className="data-table mobile-stack-table">
               <thead>
                 <tr><th>Audit ID</th><th>Actor</th><th>Action</th><th>Target</th><th>Timestamp</th><th>IP address</th></tr>
               </thead>
               <tbody>
                 {filteredAudit.map((entry) => (
                   <tr key={entry.id}>
-                    <td><span className="cell-mono">{entry.id}</span></td>
-                    <td><span className="cell-title">{entry.actor}</span><span className="cell-sub">{entry.role}</span></td>
-                    <td><span className="audit-action">{entry.action}</span></td>
-                    <td>{entry.target}</td>
-                    <td>{entry.time}</td>
-                    <td><span className="cell-mono">{entry.ip}</span></td>
+                    <td data-label="Audit ID"><span className="cell-mono">{entry.id}</span></td>
+                    <td className="mobile-stack-table__primary"><span className="cell-title">{entry.actor}</span><span className="cell-sub">{entry.role}</span></td>
+                    <td data-label="Action"><span className="audit-action">{entry.action}</span></td>
+                    <td data-label="Target">{entry.target}</td>
+                    <td data-label="Timestamp">{entry.time}</td>
+                    <td data-label="IP address"><span className="cell-mono">{entry.ip}</span></td>
                   </tr>
                 ))}
               </tbody>

@@ -245,7 +245,7 @@ export default function LevelRequestsPanel({ compact = false, limit }) {
         />
       ) : (
         <div className="progression-table-wrap">
-          <Table>
+          <Table tableClassName="mobile-stack-table">
             <thead>
               <tr>
                 <th>Student</th>
@@ -261,7 +261,7 @@ export default function LevelRequestsPanel({ compact = false, limit }) {
             <tbody>
               {requests.map((request) => (
                 <tr key={request.id}>
-                  <td>
+                  <td className="mobile-stack-table__primary">
                     <div className="progression-student">
                       <Avatar name={request.studentName} initials={request.student?.initials || ''} color="#013F48" size="sm" />
                       <div>
@@ -270,16 +270,16 @@ export default function LevelRequestsPanel({ compact = false, limit }) {
                       </div>
                     </div>
                   </td>
-                  <td><span className="progression-email">{request.studentEmail}</span></td>
-                  <td>
+                  <td className="mobile-stack-table__primary" data-label="Email"><span className="progression-email">{request.studentEmail}</span></td>
+                  <td data-label="Completed">
                     <span className="progression-level">{request.completedLevel.name}</span>
                     <small className="progression-sub">Assessment completed</small>
                   </td>
-                  <td><strong className="progression-score">{request.percentage}%</strong><small className="progression-sub">{request.score}/{request.totalMarks}</small></td>
-                  <td><span className="progression-level">{request.requestedLevel.name}</span></td>
-                  <td><span className="progression-date">{formatDate(request.createdAt)}</span></td>
-                  <td><StatusBadge tone={statusTone[request.status] || 'neutral'} dot>{request.status}</StatusBadge></td>
-                  <td>
+                  <td data-label="Score"><strong className="progression-score">{request.percentage}%</strong><small className="progression-sub">{request.score}/{request.totalMarks}</small></td>
+                  <td data-label="Requested"><span className="progression-level">{request.requestedLevel.name}</span></td>
+                  <td data-label="Request date"><span className="progression-date">{formatDate(request.createdAt)}</span></td>
+                  <td data-label="Status"><StatusBadge tone={statusTone[request.status] || 'neutral'} dot>{request.status}</StatusBadge></td>
+                  <td className="mobile-stack-table__actions">
                     <button type="button" className="progression-review" onClick={() => openDetail(request.id)}>
                       {request.status === 'Pending' ? 'Review' : 'View'} <ArrowRight size={13} />
                     </button>

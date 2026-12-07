@@ -258,7 +258,7 @@ export default function Leaderboard() {
         </div>
 
         <div className="table-wrap">
-          <table className="data-table leaderboard-table">
+          <table className="data-table leaderboard-table mobile-stack-table">
             <thead>
               <tr>
                 <th>Rank</th>
@@ -272,12 +272,12 @@ export default function Leaderboard() {
             <tbody>
               {board.map((row) => (
                 <tr key={`${row.name}-${row.rank}`} className={studentViewer && row.you ? 'is-you' : ''}>
-                  <td>
+                  <td className="mobile-stack-table__rank">
                     <span className={`leaderboard-rank leaderboard-rank--${row.rank}`}>
                       {row.rank <= 3 ? <Medal size={14} /> : row.rank}
                     </span>
                   </td>
-                  <td>
+                  <td className="mobile-stack-table__primary">
                     <div className="cell-identity">
                       {scope === 'students' ? (
                         <Avatar name={row.name} initials={row.initials} color={row.color} size="sm" />
@@ -290,15 +290,15 @@ export default function Leaderboard() {
                       </div>
                     </div>
                   </td>
-                  <td>{showBatch || scope === 'batches' ? (scope === 'students' ? levelLabelFor(row) : row.batch) : '—'}</td>
-                  <td>
+                  <td data-label={scope === 'students' ? 'Level' : 'Course'}>{showBatch || scope === 'batches' ? (scope === 'students' ? levelLabelFor(row) : row.batch) : '—'}</td>
+                  <td className="mobile-stack-table__primary" data-label="Score">
                     <div className="leaderboard-score">
                       <strong>{row.score}%</strong>
                       <ProgressBar value={row.score} color={row.rank === 1 ? '#C9A227' : row.rank === 2 ? '#7B908F' : '#013F48'} height={4} />
                     </div>
                   </td>
-                  <td>{scope === 'students' ? row.time : `${row.students} students`}</td>
-                  <td>{scope === 'students' ? <span className="chip chip--lime"><CheckCircle2 size={10} /> Clean</span> : `${row.attendance}% attendance`}</td>
+                  <td data-label={scope === 'students' ? 'Completion time' : 'Students'}>{scope === 'students' ? row.time : `${row.students} students`}</td>
+                  <td data-label={scope === 'students' ? 'Integrity' : 'Attendance'}>{scope === 'students' ? <span className="chip chip--lime"><CheckCircle2 size={10} /> Clean</span> : `${row.attendance}% attendance`}</td>
                 </tr>
               ))}
             </tbody>

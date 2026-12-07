@@ -28,6 +28,7 @@ import './styles-admin-v2.css'
 import './styles-progression.css'
 import './styles-levels.css'
 import './styles-login.css'
+import './styles-mobile.css'
 import App from './App'
 
 ReactDOM.createRoot(document.getElementById('root')).render(

@@ -43,6 +43,24 @@ npm run dev:all
 See [`server/README.md`](server/README.md) for API routes, auth flows, scripts and security notes. Node 20+ is
 recommended.
 
+### Deploy the built app
+
+Always publish the generated `dist/` directory, not the repository root. The source entry point contains JSX and
+cannot run as a static file:
+
+```bash
+npm ci
+npm run build
+# publish dist/ on Vercel, Netlify, GitHub Pages or any static host
+```
+
+- The build uses relative asset paths, so it works at a domain root and under a deployment sub-path.
+- Routing is hash-based (`/#/login`, `/#/admin`, `/#/student`), so no SPA rewrite rule is required.
+- If only the frontend is deployed, sign-in falls back to the local demo workspace. If the API is deployed, set
+  `VITE_API_URL` and `VITE_AUTH_MODE=api` at build time. Use `auto` only for demos that may fall back to browser data.
+- Do not deploy `index.html`, `src/` or the repository root directly; doing so leaves the page without compiled CSS,
+  JavaScript and fonts.
+
 ## Demo accounts
 
 Open `/#/login` and choose **Administrator** or **Student**. Passwords are prefilled for the demo.

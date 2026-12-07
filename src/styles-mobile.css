@@ -1,0 +1,497 @@
+/* ==========================================================================
+   Mobile layout repairs
+   Loaded after every other stylesheet. Desktop and tablet rules stay intact;
+   phones get one deterministic layout instead of inheriting half of the
+   desktop workspace inside a scroll container.
+   ========================================================================== */
+
+@media (max-width: 820px) {
+  /* -----------------------------------------------------------------------
+     Admin shell
+     ----------------------------------------------------------------------- */
+
+  .adm-v2,
+  .adm-v2 .adm-main,
+  .adm-v2 .adm-content {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .adm-v2 .adm-topbar {
+    min-height: 56px;
+    gap: 8px;
+    padding-inline: 12px;
+  }
+
+  .adm-v2 .adm-topbar__left {
+    min-width: 0;
+    gap: 2px;
+  }
+
+  .adm-v2 .adm-breadcrumb {
+    min-width: 0;
+    max-width: 124px;
+    margin-left: 2px;
+    overflow: hidden;
+    font-size: 11px;
+    white-space: nowrap;
+  }
+
+  .adm-v2 .adm-breadcrumb strong {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .adm-v2 .adm-topbar__right {
+    gap: 1px;
+  }
+
+  .adm-v2 .adm-icon-btn {
+    width: 34px;
+    height: 34px;
+  }
+
+  .adm-v2 .adm-command {
+    width: 34px;
+    min-width: 34px;
+  }
+
+  .adm-v2 .adm-command span,
+  .adm-v2 .adm-command kbd {
+    display: none;
+  }
+
+  .adm-v2 .adm-user {
+    padding: 2px;
+  }
+
+  .adm-v2 .adm-content {
+    padding: 14px 12px 26px;
+  }
+
+  .adm-v2 .adm-footer {
+    gap: 4px;
+    padding: 14px 12px;
+    font-size: 10px;
+    line-height: 1.5;
+  }
+
+  .adm-v2 .page-header {
+    gap: 12px;
+    margin-bottom: 15px;
+  }
+
+  .adm-v2 .page-header h1 {
+    font-size: clamp(25px, 8.5vw, 34px);
+    letter-spacing: -0.035em;
+  }
+
+  .adm-v2 .page-header p {
+    max-width: 100%;
+    font-size: 11.5px;
+    line-height: 1.55;
+  }
+
+  .adm-v2 .page-header__actions {
+    gap: 7px;
+  }
+
+  .adm-v2 .page-header__actions .btn {
+    min-width: 0;
+    flex: 1 1 0;
+    padding-inline: 10px;
+    font-size: 10.5px;
+    white-space: normal;
+    text-align: center;
+  }
+
+  .adm-v2 .summary-strip {
+    max-width: 100%;
+  }
+
+  .adm-v2 .filter-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    padding: 10px;
+  }
+
+  .adm-v2 .filter-bar__left,
+  .adm-v2 .filter-bar__right {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    gap: 8px;
+    min-width: 0;
+    width: 100%;
+  }
+
+  .adm-v2 .filter-bar__left > .search-field,
+  .adm-v2 .filter-bar__right > .search-field,
+  .adm-v2 .filter-bar__left > .select,
+  .adm-v2 .filter-bar__right > .select {
+    flex: 1 1 100%;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .adm-v2 .filter-bar__right > .view-switch {
+    flex: 0 0 auto;
+    width: auto;
+  }
+
+  .adm-v2 .filter-bar__left .search-field input,
+  .adm-v2 .filter-bar__right .search-field input {
+    min-width: 0;
+  }
+
+  .adm-v2 .filter-bar__right > .btn {
+    flex: 0 0 auto;
+    justify-content: center;
+  }
+
+  .adm-v2 .filter-bar__left > .tabs {
+    flex: 1 1 100%;
+    width: 100%;
+  }
+
+  .adm-v2 .table-footer {
+    padding: 12px 14px;
+    font-size: 9.5px;
+    line-height: 1.55;
+  }
+
+  .adm-v2 .card,
+  .adm-v2 .progression-panel,
+  .adm-v2 .level-requests-page .progression-panel {
+    max-width: 100%;
+  }
+
+  /* -----------------------------------------------------------------------
+     Mobile table cards
+     Covers every dense admin table without changing desktop semantics.
+     ----------------------------------------------------------------------- */
+
+  .adm-v2 .table-wrap,
+  .adm-v2 .progression-table-wrap,
+  .adm-v2 .ui-table-wrap,
+  .adm-v2 .role-matrix-wrap {
+    max-width: 100%;
+    overflow-x: visible;
+  }
+
+  .adm-v2 .mobile-stack-table {
+    display: block;
+    width: 100%;
+    min-width: 0 !important;
+    border-collapse: separate;
+    table-layout: auto;
+    white-space: normal;
+  }
+
+  .adm-v2 .mobile-stack-table thead {
+    display: none;
+  }
+
+  .adm-v2 .mobile-stack-table tbody {
+    display: grid;
+    gap: 10px;
+    width: 100%;
+    padding: 12px;
+  }
+
+  .adm-v2 .mobile-stack-table tbody tr {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 10px 12px;
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #e2eae7;
+    border-radius: 12px;
+    background: #ffffff;
+    box-shadow: 0 1px 2px rgba(12, 48, 55, 0.025);
+  }
+
+  .adm-v2 .mobile-stack-table tbody tr:hover {
+    background: #ffffff !important;
+  }
+
+  .adm-v2 .mobile-stack-table td {
+    display: block;
+    min-width: 0;
+    padding: 0 !important;
+    border: 0 !important;
+    color: #52696b;
+    font-size: 11.5px;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+
+  .adm-v2 .mobile-stack-table td[data-label]::before {
+    display: block;
+    margin-bottom: 3px;
+    color: #7b908f;
+    font-size: 7.5px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    line-height: 1.2;
+    content: attr(data-label);
+    text-transform: uppercase;
+  }
+
+  .adm-v2 .mobile-stack-table td.mobile-stack-table__primary {
+    grid-column: 1 / -1;
+  }
+
+  .adm-v2 .mobile-stack-table td.mobile-stack-table__actions {
+    grid-column: 1 / -1;
+    padding-top: 9px !important;
+    border-top: 1px solid #eef3f1 !important;
+  }
+
+  .adm-v2 .mobile-stack-table td.cell-check {
+    position: absolute;
+    top: 13px;
+    right: 13px;
+    z-index: 2;
+    width: auto;
+  }
+
+  .adm-v2 .mobile-stack-table td.cell-check input {
+    width: 16px;
+    height: 16px;
+  }
+
+  .adm-v2 .mobile-stack-table td.cell-check + td,
+  .adm-v2 .mobile-stack-table td.mobile-stack-table__primary:first-child {
+    padding-right: 24px !important;
+  }
+
+  .adm-v2 .mobile-stack-table .cell-identity,
+  .adm-v2 .mobile-stack-table .test-title-cell {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .adm-v2 .mobile-stack-table .cell-identity__copy,
+  .adm-v2 .mobile-stack-table .test-title-cell > div,
+  .adm-v2 .mobile-stack-table .progression-student > div {
+    min-width: 0;
+  }
+
+  .adm-v2 .mobile-stack-table .cell-title,
+  .adm-v2 .mobile-stack-table .cell-sub,
+  .adm-v2 .mobile-stack-table .admd-cell-title,
+  .adm-v2 .mobile-stack-table .admd-cell-sub,
+  .adm-v2 .mobile-stack-table .question-cell__text {
+    max-width: 100%;
+    white-space: normal;
+  }
+
+  .adm-v2 .mobile-stack-table .question-level-cell {
+    width: auto !important;
+    max-width: none !important;
+  }
+
+  .adm-v2 .mobile-stack-table .question-cell {
+    min-width: 0;
+    align-items: flex-start;
+  }
+
+  .adm-v2 .mobile-stack-table .question-cell > div {
+    min-width: 0;
+  }
+
+  .adm-v2 .mobile-stack-table .question-cell__text {
+    text-align: left;
+    line-height: 1.45;
+  }
+
+  .adm-v2 .mobile-stack-table .mobile-stack-table__actions .row-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 5px;
+    flex-wrap: wrap;
+    min-height: 30px;
+    margin: 0;
+  }
+
+  .adm-v2 .mobile-stack-table .mobile-stack-table__actions .admd-row-link {
+    display: inline-flex;
+    margin-left: auto;
+  }
+
+  .adm-v2 .mobile-stack-table .leaderboard-score {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .adm-v2 .mobile-stack-table .score-cell {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .adm-v2 .mobile-stack-table .progression-student {
+    min-width: 0;
+  }
+
+  .adm-v2 .mobile-stack-table .progression-email {
+    max-width: 100%;
+    white-space: normal;
+    word-break: break-word;
+  }
+
+  .adm-v2 .mobile-stack-table__rank {
+    position: absolute;
+    top: 13px;
+    right: 13px;
+    z-index: 2;
+    width: auto !important;
+  }
+
+  .adm-v2 .mobile-stack-table__rank + td {
+    padding-right: 38px !important;
+  }
+
+  .adm-v2 .mobile-stack-table .mobile-stack-table__actions .progression-review {
+    margin-left: auto;
+  }
+
+  /* -----------------------------------------------------------------------
+     Tests board: one column instead of a clipped horizontal rail
+     ----------------------------------------------------------------------- */
+
+  .adm-v2 .tests-workspace .kanban-board {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    overflow: visible;
+    padding: 0 12px 12px;
+  }
+
+  .adm-v2 .tests-workspace .kanban-column {
+    width: 100%;
+    min-width: 0;
+    flex: none;
+  }
+
+  .adm-v2 .tests-workspace .kanban-column__body {
+    max-height: none;
+    overflow: visible;
+  }
+
+  .adm-v2 .tests-workspace .kanban-card {
+    width: 100%;
+  }
+
+  /* The archived table already has its own narrow presentation. Keep it
+     readable, but let the generic card shell handle the row spacing. */
+  .adm-v2 .archived-tests-table.mobile-stack-table {
+    table-layout: auto;
+    width: 100%;
+  }
+
+  .adm-v2 .archived-tests-table.mobile-stack-table thead th:nth-child(2),
+  .adm-v2 .archived-tests-table.mobile-stack-table thead th:nth-child(3),
+  .adm-v2 .archived-tests-table.mobile-stack-table thead th:nth-child(4),
+  .adm-v2 .archived-tests-table.mobile-stack-table thead th:nth-child(5),
+  .adm-v2 .archived-tests-table.mobile-stack-table tbody td:nth-child(2),
+  .adm-v2 .archived-tests-table.mobile-stack-table tbody td:nth-child(3),
+  .adm-v2 .archived-tests-table.mobile-stack-table tbody td:nth-child(4),
+  .adm-v2 .archived-tests-table.mobile-stack-table tbody td:nth-child(5) {
+    display: block !important;
+  }
+
+  .adm-v2 .archived-tests-table.mobile-stack-table .archived-actions {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .adm-v2 .archived-tests-table.mobile-stack-table .archived-actions .btn {
+    width: auto;
+  }
+
+  /* -----------------------------------------------------------------------
+     Student level progression: a two-column card grid, no sideways cut-off
+     ----------------------------------------------------------------------- */
+
+  .student-progression__track {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    overflow: visible;
+    margin-inline: 0;
+    padding-inline: 0;
+  }
+
+  .student-progress-step {
+    flex: none;
+    min-width: 0;
+    width: auto;
+    padding: 10px;
+    border: 1px solid #e7efeb;
+    border-radius: 10px;
+    background: #f9fbfa;
+  }
+
+  .student-progress-step__line {
+    display: none;
+  }
+
+  .student-progress-step__copy {
+    min-width: 0;
+    padding-right: 0;
+  }
+
+  .student-progress-step__copy small {
+    font-size: 8px;
+    line-height: 1.4;
+  }
+
+  .student-progression__foot {
+    gap: 8px;
+  }
+
+  .progression-panel__head h2,
+  .student-progression__head h2 {
+    font-size: 18px;
+    overflow-wrap: anywhere;
+  }
+
+  .progression-panel__head p,
+  .student-progression__head p {
+    font-size: 10.5px;
+  }
+
+  .progression-panel__actions {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 380px) {
+  .adm-v2 .adm-breadcrumb {
+    max-width: 92px;
+  }
+
+  .adm-v2 .adm-security {
+    display: none;
+  }
+
+  .adm-v2 .mobile-stack-table tbody {
+    padding: 9px;
+  }
+
+  .adm-v2 .mobile-stack-table tbody tr {
+    padding: 11px;
+    gap: 8px 10px;
+  }
+
+  .student-progression__track {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

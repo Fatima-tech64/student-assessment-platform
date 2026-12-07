@@ -657,7 +657,7 @@ export default function AdminDashboard() {
             ))}
           </div>
         </div>
-        <Table>
+        <Table tableClassName="mobile-stack-table">
           <thead>
             <tr>
               <th>Student</th><th>Test</th><th>Score</th><th>Submitted</th><th>Status</th><th aria-label="Actions" />
@@ -666,17 +666,17 @@ export default function AdminDashboard() {
           <tbody>
             {recent.map((item) => (
               <tr key={item.id}>
-                <td>
+                <td className="mobile-stack-table__primary">
                   <div className="admd-person">
                     <Avatar name={item.student} initials={item.initials} color={item.percent >= 80 ? '#013F48' : '#7B908F'} size="sm" />
                     <div><strong>{item.student}</strong><small>{item.batch}</small></div>
                   </div>
                 </td>
-                <td><strong className="admd-cell-title">{item.test}</strong><small className="admd-cell-sub">Attempt {item.attempt} · {item.submissionType}</small></td>
-                <td><span className="admd-score">{item.percent}% <small>{item.score}/{item.total}</small></span></td>
-                <td><strong className="admd-cell-title">{item.submittedAt.split(',')[0]}</strong><small className="admd-cell-sub">{item.duration}</small></td>
-                <td><Badge tone={item.status === 'Flagged' ? 'warning' : 'success'} dot>{item.status}</Badge></td>
-                <td><Link to="/admin/reports" className="admd-row-link" aria-label={`View ${item.student}'s result`}><ChevronRight size={15} /></Link></td>
+                <td data-label="Test"><strong className="admd-cell-title">{item.test}</strong><small className="admd-cell-sub">Attempt {item.attempt} · {item.submissionType}</small></td>
+                <td data-label="Score"><span className="admd-score">{item.percent}% <small>{item.score}/{item.total}</small></span></td>
+                <td data-label="Submitted"><strong className="admd-cell-title">{item.submittedAt.split(',')[0]}</strong><small className="admd-cell-sub">{item.duration}</small></td>
+                <td data-label="Status"><Badge tone={item.status === 'Flagged' ? 'warning' : 'success'} dot>{item.status}</Badge></td>
+                <td className="mobile-stack-table__actions"><Link to="/admin/reports" className="admd-row-link" aria-label={`View ${item.student}'s result`}><ChevronRight size={15} /></Link></td>
               </tr>
             ))}
             {!recent.length && (

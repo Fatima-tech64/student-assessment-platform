@@ -1,0 +1,1111 @@
+/* ==========================================================================
+   Project blueprint · Mermaid diagrams · delivery roadmap
+   ========================================================================== */
+
+.blueprint-page {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 8% 0%, rgba(201, 162, 39, 0.06), transparent 22%),
+    var(--canvas);
+}
+
+.blueprint-page--standalone {
+  display: flex;
+  flex-direction: column;
+}
+
+.blueprint-inner,
+.blueprint-main {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.blueprint-main {
+  flex: 1;
+  padding: 32px 30px 54px;
+}
+
+.blueprint-back-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+/* --------------------------------------------------------------------------
+   Standalone top bar / footer
+   -------------------------------------------------------------------------- */
+
+.blueprint-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 62px;
+  padding: 0 30px;
+  background: rgba(9, 18, 31, 0.96);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.075);
+  backdrop-filter: blur(14px);
+}
+
+.blueprint-brand {
+  display: inline-flex;
+}
+
+.blueprint-brand .brand-mark {
+  width: 30px;
+  height: 30px;
+}
+
+.blueprint-brand .brand-name {
+  font-size: 18px;
+}
+
+.blueprint-brand .brand-subtitle {
+  font-size: 7.5px;
+}
+
+.blueprint-topbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.blueprint-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding: 18px 30px;
+  background: #08111e;
+  border-top: 1px solid rgba(255, 255, 255, 0.065);
+  color: #7f90a4;
+  font-size: 8px;
+}
+
+.blueprint-footer .brand-mark {
+  width: 22px;
+  height: 22px;
+}
+
+.blueprint-footer > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* --------------------------------------------------------------------------
+   Hero
+   -------------------------------------------------------------------------- */
+
+.blueprint-hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(320px, 0.75fr);
+  gap: 30px;
+  align-items: center;
+  min-height: 340px;
+  padding: 36px 38px;
+  border: 1px solid #1c3047;
+  border-radius: var(--radius-2xl);
+  background:
+    radial-gradient(circle at 78% 15%, rgba(201, 162, 39, 0.17), transparent 36%),
+    linear-gradient(120deg, #0c1727 0%, #112137 58%, #0d1a2b 100%);
+  color: #fff;
+  overflow: hidden;
+  box-shadow: 0 20px 48px rgba(8, 17, 30, 0.16);
+}
+
+.blueprint-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: linear-gradient(100deg, rgba(0, 0, 0, 0.55), transparent 72%);
+  pointer-events: none;
+}
+
+.blueprint-hero__copy {
+  position: relative;
+  z-index: 2;
+  min-width: 0;
+}
+
+.blueprint-hero__copy .eyebrow {
+  color: var(--lime);
+}
+
+.blueprint-hero h1 {
+  margin-top: 7px;
+  font-family: var(--font-display);
+  font-size: clamp(34px, 4vw, 50px);
+  font-weight: 780;
+  letter-spacing: -0.055em;
+  line-height: 1.02;
+  color: #ECF2EF;
+}
+
+.blueprint-hero h1 span {
+  display: block;
+  color: var(--lime);
+}
+
+.blueprint-hero__copy > p {
+  max-width: 530px;
+  margin-top: 14px;
+  font-size: 11.5px;
+  line-height: 1.65;
+  color: #9fadbf;
+}
+
+.blueprint-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.blueprint-hero__note {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 14px;
+  font-size: 8px;
+  color: #8899ac;
+}
+
+.blueprint-hero__note svg {
+  color: var(--lime);
+}
+
+.blueprint-hero__panel {
+  position: relative;
+  z-index: 2;
+  min-height: 250px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.blueprint-orbit {
+  position: absolute;
+  border: 1px solid rgba(201, 162, 39, 0.12);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.blueprint-orbit--one {
+  width: 310px;
+  height: 310px;
+  box-shadow: 0 0 0 35px rgba(201, 162, 39, 0.022);
+}
+
+.blueprint-orbit--two {
+  width: 205px;
+  height: 205px;
+  border-style: dashed;
+  opacity: 0.7;
+}
+
+.blueprint-map {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
+
+.blueprint-map__node {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  width: 164px;
+  padding: 9px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(9px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.15);
+}
+
+.blueprint-map__node > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 7px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--lime);
+}
+
+.blueprint-map__node strong {
+  font-size: 9.5px;
+  font-weight: 600;
+  color: #eef3f8;
+}
+
+.blueprint-map__node--api {
+  border-color: rgba(201, 162, 39, 0.24);
+  background: rgba(201, 162, 39, 0.1);
+}
+
+.blueprint-map__node--student {
+  border-color: rgba(109, 141, 217, 0.25);
+}
+
+.blueprint-map__node--student > span {
+  color: #a9c0ee;
+}
+
+.blueprint-map__spine {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 5px 0;
+}
+
+.blueprint-map__spine span {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: rgba(201, 162, 39, 0.45);
+}
+
+.blueprint-chip {
+  position: absolute;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.07);
+  color: #c8d4df;
+  font-size: 7.5px;
+  backdrop-filter: blur(6px);
+}
+
+.blueprint-chip--top {
+  top: 22px;
+  right: 0;
+}
+
+.blueprint-chip--bottom {
+  bottom: 28px;
+  left: 0;
+}
+
+.blueprint-chip svg {
+  color: var(--lime);
+}
+
+.blueprint-chip .dot {
+  width: 5px;
+  height: 5px;
+}
+
+/* Facts and principles */
+
+.blueprint-facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.blueprint-fact {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 11px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--paper);
+  box-shadow: var(--shadow-xs);
+}
+
+.blueprint-fact__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  flex: 0 0 auto;
+  border-radius: 8px;
+  background: var(--lime-soft);
+  color: var(--lime-dark);
+}
+
+.blueprint-fact strong {
+  display: block;
+  font-size: 9px;
+  font-weight: 650;
+  color: var(--ink-soft);
+}
+
+.blueprint-fact small {
+  display: block;
+  margin-top: 1px;
+  font-size: 7.5px;
+  color: var(--muted-light);
+}
+
+.blueprint-principles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 11px;
+  margin: 14px 0 20px;
+}
+
+.blueprint-principle {
+  padding: 14px 15px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--paper);
+  box-shadow: var(--shadow-xs);
+}
+
+.blueprint-principle__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 31px;
+  height: 31px;
+  margin-bottom: 7px;
+  border-radius: 8px;
+  background: #eef2f8;
+  color: var(--navy-700);
+}
+
+.blueprint-principle h2 {
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.blueprint-principle p {
+  margin-top: 3px;
+  font-size: 8.5px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+/* --------------------------------------------------------------------------
+   Layout with sticky index
+   -------------------------------------------------------------------------- */
+
+.blueprint-layout {
+  display: grid;
+  grid-template-columns: 216px minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.blueprint-index {
+  position: sticky;
+  top: 82px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--paper);
+  box-shadow: var(--shadow-xs);
+  overflow: hidden;
+}
+
+.blueprint-index__head {
+  padding: 13px 14px 11px;
+  border-bottom: 1px solid var(--line-soft);
+  background: #F6F9F8;
+}
+
+.blueprint-index__head .eyebrow {
+  margin-bottom: 2px;
+  font-size: 7.5px;
+}
+
+.blueprint-index__head strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.blueprint-index nav {
+  display: flex;
+  flex-direction: column;
+  padding: 5px;
+}
+
+.blueprint-index__link {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 7px 8px;
+  border-radius: 6px;
+  transition: background 0.13s ease;
+}
+
+.blueprint-index__link:hover {
+  background: #ECF2EF;
+}
+
+.blueprint-index__link > span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 21px;
+  height: 21px;
+  flex: 0 0 auto;
+  border-radius: 5px;
+  background: #f2f5ec;
+  color: var(--lime-dark);
+  font-family: var(--font-mono);
+  font-size: 7.5px;
+  font-weight: 700;
+}
+
+.blueprint-index__link > div {
+  min-width: 0;
+}
+
+.blueprint-index__link strong {
+  display: block;
+  font-size: 9px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  line-height: 1.3;
+}
+
+.blueprint-index__link small {
+  display: block;
+  margin-top: 1px;
+  font-size: 7px;
+  color: var(--muted-light);
+}
+
+.blueprint-index__foot {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 10px 13px;
+  border-top: 1px solid var(--line-soft);
+  background: var(--paper-warm);
+  color: var(--lime-dark);
+}
+
+.blueprint-index__foot svg {
+  flex: 0 0 auto;
+  margin-top: 1px;
+}
+
+.blueprint-index__foot p {
+  font-size: 7.5px;
+  line-height: 1.5;
+  color: var(--muted-light);
+}
+
+.blueprint-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.blueprint-toolbar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 2px 2px 0;
+}
+
+.blueprint-toolbar .eyebrow {
+  margin-bottom: 1px;
+  font-size: 7.5px;
+}
+
+.blueprint-toolbar h2 {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 750;
+  letter-spacing: -0.03em;
+}
+
+.blueprint-filter {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  flex-wrap: wrap;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: #ECF2EF;
+}
+
+.blueprint-filter button {
+  height: 24px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 8px;
+  font-weight: 550;
+  white-space: nowrap;
+}
+
+.blueprint-filter button:hover {
+  color: var(--ink);
+}
+
+.blueprint-filter button.is-active {
+  background: #fff;
+  color: var(--ink);
+  font-weight: 650;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.08);
+}
+
+/* --------------------------------------------------------------------------
+   Diagram cards
+   -------------------------------------------------------------------------- */
+
+.diagram-card {
+  scroll-margin-top: 80px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--paper);
+  box-shadow: var(--shadow-xs);
+  overflow: hidden;
+}
+
+.diagram-card__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 15px 18px 11px;
+}
+
+.diagram-card__title {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+}
+
+.diagram-card__number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 31px;
+  height: 31px;
+  flex: 0 0 auto;
+  border: 1px solid #dfe9cb;
+  border-radius: 8px;
+  background: var(--lime-soft);
+  color: var(--lime-dark);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.diagram-card__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-bottom: 2px;
+  font-size: 7px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--muted-light);
+}
+
+.diagram-card__tag svg {
+  color: var(--lime-deep);
+}
+
+.diagram-card__title h2 {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 730;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.diagram-card__title p {
+  margin-top: 1px;
+  font-size: 8.5px;
+  color: var(--muted-light);
+}
+
+.diagram-card__actions {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex: 0 0 auto;
+}
+
+.diagram-card__actions .btn {
+  height: 28px;
+  padding: 0 9px;
+  font-size: 8.5px;
+}
+
+.diagram-card__actions .btn--ghost.is-active {
+  background: #ECF2EF;
+  color: var(--ink);
+}
+
+.diagram-card__description {
+  padding: 0 18px 12px;
+  max-width: 850px;
+  font-size: 9px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.diagram-card__canvas {
+  position: relative;
+  margin: 0 12px;
+  padding: 16px;
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-sm);
+  background:
+    linear-gradient(rgba(201, 162, 39, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201, 162, 39, 0.03) 1px, transparent 1px),
+    #fff;
+  background-size: 24px 24px;
+  overflow: auto;
+}
+
+.mermaid-canvas {
+  display: block;
+  min-width: min-content;
+  width: 100%;
+  margin: 0 auto;
+  overflow: visible;
+}
+
+/* Linked Mermaid panels: compact enough to read on screen and to print on a
+   single A4 page. Wide pairs can opt into a stacked layout. */
+
+.mermaid-parts {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 44px minmax(0, 1fr);
+  align-items: stretch;
+  gap: 6px;
+  max-width: 870px;
+  margin: 0 auto;
+}
+
+.mermaid-panel {
+  align-self: start;
+  min-width: 0;
+  max-width: 420px;
+}
+
+.mermaid-panel:first-child {
+  justify-self: end;
+}
+
+.mermaid-panel:last-child {
+  justify-self: start;
+}
+
+.mermaid-parts--stack {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 840px;
+}
+
+.mermaid-parts--stack .mermaid-panel {
+  justify-self: center;
+  max-width: 100%;
+}
+
+.mermaid-parts--stack .mermaid-link {
+  align-self: center;
+  margin-top: 0;
+  padding: 3px 0;
+}
+
+.mermaid-parts--stack .mermaid-link svg {
+  transform: rotate(90deg);
+}
+
+.mermaid-panel__label {
+  display: block;
+  margin: 0 0 6px;
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--muted);
+}
+
+.mermaid-panel .mermaid-canvas {
+  min-width: 0;
+}
+
+.mermaid-link {
+  align-self: start;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  margin-top: 28px;
+  color: var(--muted-light);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.mermaid-canvas svg {
+  display: block;
+  width: auto !important;
+  max-width: none !important;
+  min-width: min(100%, 620px);
+  height: auto;
+  margin: 0 auto;
+}
+
+.mermaid-canvas .node rect,
+.mermaid-canvas .node polygon,
+.mermaid-canvas .node circle,
+.mermaid-canvas .node ellipse {
+  rx: 5px;
+  ry: 5px;
+}
+
+.mermaid-canvas .edgeLabel,
+.mermaid-canvas .edgeLabel p {
+  font-size: 10px !important;
+}
+
+.mermaid-canvas .label,
+.mermaid-canvas .nodeLabel {
+  font-family: var(--font-sans) !important;
+  line-height: 1.4 !important;
+}
+
+/* Mermaid measures Inter slightly narrower than the rendered variable font.
+   Let labels wrap inside their measured boxes instead of clipping. */
+.mermaid-canvas foreignObject {
+  overflow: visible !important;
+}
+
+.mermaid-canvas .nodeLabel,
+.mermaid-canvas .nodeLabel p {
+  white-space: normal !important;
+  overflow: visible !important;
+}
+
+.mermaid-canvas .nodeLabel p {
+  display: inline;
+}
+
+.diagram-card__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 18px 10px;
+  font-size: 7.5px;
+  color: var(--muted-light);
+}
+
+.diagram-card__foot span {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.diagram-card__foot svg {
+  color: var(--lime-deep);
+}
+
+.diagram-source {
+  margin: 0 18px 12px;
+  border: 1px solid #24384f;
+  border-radius: var(--radius-sm);
+  background: #0c1727;
+  overflow: hidden;
+}
+
+.diagram-source__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  font-family: var(--font-mono);
+  font-size: 7.5px;
+  color: #8495a8;
+}
+
+.diagram-source__block + .diagram-source__block {
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.diagram-source__head .link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 7.5px;
+  color: #c6e36e;
+}
+
+.diagram-source pre {
+  max-height: 270px;
+  margin: 0;
+  padding: 11px 12px;
+  overflow: auto;
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  line-height: 1.65;
+  color: #c7d4e1;
+  tab-size: 2;
+}
+
+.diagram-skeleton {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 190px;
+  color: var(--muted-light);
+  font-size: 8.5px;
+}
+
+.diagram-skeleton svg {
+  color: var(--lime-deep);
+}
+
+.diagram-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  min-height: 120px;
+  padding: 15px;
+  border: 1px solid #D4E3DD;
+  border-radius: 7px;
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.diagram-error strong {
+  display: block;
+  font-size: 10px;
+  font-weight: 650;
+}
+
+.diagram-error p {
+  margin-top: 2px;
+  font-size: 8.5px;
+  line-height: 1.5;
+  color: var(--danger-strong);
+}
+
+.blueprint-render-note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 7px;
+  font-size: 8px;
+  color: var(--muted-light);
+}
+
+.spin {
+  animation: spin 0.9s linear infinite;
+}
+
+/* --------------------------------------------------------------------------
+   Roadmap
+   -------------------------------------------------------------------------- */
+
+.roadmap-section {
+  margin-top: 30px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+}
+
+.roadmap-section__head {
+  max-width: 680px;
+  margin-bottom: 16px;
+}
+
+.roadmap-section__head h2 {
+  margin-top: 3px;
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 760;
+  letter-spacing: -0.035em;
+}
+
+.roadmap-section__head p {
+  margin-top: 4px;
+  font-size: 9.5px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.roadmap-gates {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 24px;
+}
+
+.roadmap-gate {
+  display: flex;
+  gap: 12px;
+  min-height: 94px;
+}
+
+.roadmap-gate__marker {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 0 0 auto;
+  width: 28px;
+}
+
+.roadmap-gate__marker > span:first-child {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid #dfe9cb;
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--lime-dark);
+  font-family: var(--font-mono);
+  font-size: 8px;
+  font-weight: 700;
+  box-shadow: 0 1px 3px rgba(16, 24, 40, 0.06);
+}
+
+.roadmap-gate__line {
+  flex: 1;
+  width: 1px;
+  margin-top: 4px;
+  background: linear-gradient(180deg, #dfe6d8, transparent);
+}
+
+.roadmap-gate__body {
+  flex: 1;
+  min-width: 0;
+  padding: 1px 0 18px;
+}
+
+.roadmap-gate__week {
+  display: inline-flex;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: #f2f5ec;
+  color: var(--muted);
+  font-size: 7px;
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.roadmap-gate h3 {
+  margin-top: 4px;
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.roadmap-gate__gate {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-top: 3px;
+  font-size: 8px;
+  color: var(--success-strong);
+}
+
+.roadmap-gate__gate svg {
+  color: var(--success);
+}
+
+.roadmap-callout {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-top: 12px;
+  padding: 13px 15px;
+  border: 1px solid #1d3148;
+  border-radius: var(--radius-md);
+  background:
+    radial-gradient(circle at 100% 0%, rgba(201, 162, 39, 0.1), transparent 50%),
+    linear-gradient(120deg, #0c1727, #122439);
+  color: #fff;
+}
+
+.roadmap-callout__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 auto;
+  border-radius: 8px;
+  background: rgba(201, 162, 39, 0.12);
+  color: var(--lime);
+}
+
+.roadmap-callout > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.roadmap-callout strong {
+  display: block;
+  font-size: 10px;
+  font-weight: 650;
+  color: #eef3f8;
+}
+
+.roadmap-callout p {
+  margin-top: 1px;
+  font-size: 8px;
+  line-height: 1.5;
+  color: #93a3b5;
+}
+
+.roadmap-callout .btn--outline {
+  flex: 0 0 auto;
+  border-color: rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.06);
+  color: #d5dfe8;
+}
+
+.roadmap-callout .btn--outline:hover {
+  background: rgba(255, 255, 255, 0.11);
+  border-color: rgba(255, 255, 255, 0.22);
+}

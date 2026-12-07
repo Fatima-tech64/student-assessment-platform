@@ -1,0 +1,13 @@
+node_modules/
+dist/
+coverage/
+.env
+.env.*
+!.env.example
+!**/.env.example
+*.log
+logs/
+server/uploads/
+server/private/
+.DS_Store
+.vite/

@@ -1,0 +1,457 @@
+
+===== PAGE 1 =====
+AUTOMORA TECH SOLUTIONS LLP  |  PRODUCT REQUIREMENTS DOCUMENT 
+AUTOMATE  •  INNOVATE  •  ELEVATE     |     Developer Discussion Draft 
+AUTOMORA TECH SOLUTIONS LLP 
+AUTOMATE  •  INNOVATE  •  ELEVATE 
+ONLINE STUDENT ASSESSMENT 
+PLATFORM 
+Platform Overview & Feature Scope 
+Prepared by Automora Tech Solutions LLP 
+DOCUMENT PURPOSE 
+This document presents the platform, its features and expected user experience so the client can review the proposed 
+solution. Commercial terms, pricing, delivery schedule, hosting and support will be covered separately. 
+ 
+1. Product Vision 
+Build a secure, browser-based online assessment platform for an educational institute to create and conduct student 
+tests. Administrators should be able to organise questions by subject/topic and difficulty level, assemble tests, assign 
+them to selected students or batches, monitor attempts, and review detailed performance reports. Students should have 
+individual accounts and a focused test-taking interface. 
+The platform should prioritise assessment integrity, clear administration workflows, accurate analytics, and a 
+professional, responsive user experience. 
+2. User Roles & Permissions 
+Role Main permissions 
+Admin 
+Manage student accounts and batches, question bank, 
+levels, tests, assignments, schedules, reports, 
+leaderboard, anti-cheating settings and audit logs. 
+Student 
+Secure login; view assigned tests and instructions; take 
+available tests; view only permitted results and attempt 
+history. 
+ 
+Role-based access control (RBAC) must be enforced on the server/API, not only by hiding buttons in the interface. 
+3. Admin Panel – Functional Requirements 
+3.1 Student & Batch Management 
+• Create, edit, deactivate and search student accounts. 
+• Store student profile fields such as name, unique student ID, email/mobile, batch, course and status. 
+• Create batches/groups and assign students to batches. 
+• Bulk student import through a validated CSV/Excel template (recommended). 
+• Reset passwords and force password reset when required; never display stored passwords. 
+===== PAGE 2 =====
+AUTOMORA TECH SOLUTIONS LLP  |  PRODUCT REQUIREMENTS DOCUMENT 
+AUTOMATE  •  INNOVATE  •  ELEVATE     |     Developer Discussion Draft 
+3.2 Level-wise Question Bank 
+• Create question categories by course, subject, topic and level/difficulty (for example: Beginner, Intermediate, 
+Advanced; configurable by admin). 
+• Support question types: single-choice MCQ, multiple-select MCQ, true/false and short answer. Additional types can 
+be considered in a later phase. 
+• Each question should support question text, optional image/attachment, answer options, correct answer(s), marks, 
+negative marks, explanation/solution, tags and difficulty. 
+• Allow admins to add, edit, duplicate, archive and search questions. 
+• Allow importing questions using a structured CSV/Excel template with validation and error feedback. 
+• Keep correct answers and explanations hidden from student-facing APIs until the test is submitted and release rules 
+permit disclosure. 
+• Maintain question version/history so edits do not silently alter an already assigned or active test. 
+3.3 Test / Exam Builder 
+• Create a test by selecting course, subject, level, topics and questions from the question bank. 
+• Configure test title, instructions, duration, total marks, pass percentage, start/end window, attempt limit and negative 
+marking. 
+• Support manual question selection and random question selection from selected categories/levels. 
+• Configure question and option shuffling to reduce answer sharing. 
+• Set navigation policy: free navigation, sequential navigation, or lock previous answers (configurable per test). 
+• Preview the test as a student before publishing. 
+• Publish, unpublish, duplicate or archive tests. Once an attempt starts, preserve a fixed test snapshot for that 
+attempt. 
+3.4 Assignment & Scheduling 
+• Assign a test to an individual student, selected students or an entire batch. 
+• Set availability window, due date, allowed attempts and late-submission policy. 
+• Show assignment status: Not Started, In Progress, Submitted, Auto-Submitted, Expired and Evaluated. 
+• Allow admin to grant an approved extra attempt or time extension with a recorded reason and audit entry. 
+• Provide a clear schedule/calendar view of upcoming, active and completed tests. 
+3.5 Admin Experience & Easy-to-Use Design 
+• The admin interface must be designed for a non-technical user who may have only basic computer knowledge. Use 
+plain language, familiar labels, clear icons with text labels, helpful empty states and step-by-step workflows. 
+• Prioritise a world-class, polished, modern and consistent UI/UX: clean dashboard, clear visual hierarchy, readable 
+typography, accessible contrast, responsive layouts and minimal clutter. 
+• Use guided flows such as Create Test → Add Questions → Set Level & Duration → Assign Students → Publish. 
+Show progress and validation at each step. 
+• Use sensible defaults, inline explanations, confirmation prompts for destructive actions, searchable lists, filters and 
+clear success/error messages. 
+• Avoid exposing technical settings unless needed. Provide simple explanations beside settings that affect test 
+behaviour. 
+4. Student Portal & Test Experience 
+• Individual student login with secure session handling and account status checks. 
+===== PAGE 3 =====
+AUTOMORA TECH SOLUTIONS LLP  |  PRODUCT REQUIREMENTS DOCUMENT 
+AUTOMATE  •  INNOVATE  •  ELEVATE     |     Developer Discussion Draft 
+• Student dashboard showing assigned tests, availability, duration, attempt status, score (when released) and past 
+attempts. 
+• Before starting: display test rules, duration, number of questions, marks, negative marking and anti-cheating policy; 
+require explicit acknowledgement. 
+• Test interface should be distraction-minimised, responsive and accessible, with visible timer and clear question 
+navigation/status. 
+• Autosave each answer securely as it changes and periodically. If the student temporarily loses internet connectivity 
+or refreshes/reopens the supported session, recover the latest server-saved answers and resume the same 
+attempt where the test rules and remaining time allow. 
+• On final submission, show a confirmation/result state according to admin release settings. 
+• Prevent students from accessing another student's account, assignments, answers or reports. 
+5. Assessment Integrity & Anti-Cheating Controls 
+The platform should implement layered deterrence, detection and response. Browser-based controls can detect and 
+discourage common cheating behaviours, but no ordinary website can guarantee that cheating is impossible or fully 
+control a student's device. The product must describe this accurately. 
+Control Expected behaviour / implementation 
+Fullscreen mode 
+Require fullscreen when the test starts. Detect fullscreen exit; log the 
+event and apply the configured policy (warning or immediate auto-
+submit). 
+Tab / window change 
+Detect visibility changes (Page Visibility API) and window focus loss 
+where supported. Log each event with timestamp and apply 
+warning/auto-submit thresholds. 
+Copy / paste 
+Block clipboard copy, cut and paste actions within the test interface 
+where technically possible; log attempted events. Do not rely on this 
+as the only protection. 
+Context menu & selection Disable right-click/context menu and text selection in the test area 
+where appropriate; treat as deterrence, not strong security. 
+Keyboard shortcuts 
+Detect selected browser/application shortcuts where the browser 
+permits; log supported events. Do not claim that all OS-level 
+shortcuts can be blocked. 
+Multiple sessions Prevent or flag concurrent active attempts for the same student/test; 
+invalidate or restrict older sessions using server-side attempt locks. 
+Timer enforcement Server-authoritative timer; auto-submit or expire the attempt when 
+time ends, even if the client clock is changed. 
+Event timeline Record anti-cheating events with event type, timestamp, attempt ID 
+and policy action in the attempt audit trail. 
+Auto-submit policy 
+Admin-configurable rules: immediate submit on first critical event, or 
+submit after a configurable number of violations. Policy must be 
+shown before the student starts. 
+Question/option randomisation Shuffle question order and answer option order per attempt where 
+configured. 
+ 
+Admin-Configurable Anti-Cheating Thresholds 
+The Admin must be able to configure anti-cheating thresholds directly from a simple Security & Test Rules area in the 
+Admin Panel, without technical assistance. For each test, the Admin can set the allowed fullscreen exits and tab/window 
+changes as separate numeric counts. Example: allow 1 fullscreen exit and 2 tab changes; when the configured limit is 
+exceeded, the system automatically submits the attempt. The Admin must also be able to choose whether the action 
+occurs on reaching the limit or only after exceeding it, and the exact rule must be displayed to students before the test 
+begins. Changes to policies after a test has started must not silently alter active attempts; apply them to new attempts 
+unless an authorised admin explicitly ends or updates an attempt. 
+===== PAGE 4 =====
+AUTOMORA TECH SOLUTIONS LLP  |  PRODUCT REQUIREMENTS DOCUMENT 
+AUTOMATE  •  INNOVATE  •  ELEVATE     |     Developer Discussion Draft 
+Important technical limitation 
+A browser cannot reliably prevent a student from using a second phone/device, another computer, external notes, virtual 
+machines, developer tools in every environment, or all operating-system shortcuts. Browser events can also be affected by 
+notifications, incoming calls, accessibility tools and browser behaviour. Therefore, fullscreen exit/tab switching should be 
+treated as detectable policy events, not proof of cheating. The institute should choose fair warning/auto-submit rules and 
+allow authorised review of flagged attempts. 
+6. Keystroke, Timing & Behaviour Analytics 
+• Capture per-question time spent: question opened time, first interaction time, last interaction time and answer-
+save/submit time. 
+• Track question-wise navigation sequence, answer changes, unanswered questions and time spent before final 
+answer. 
+• Count keyboard interaction events (for example, keydown count) only if required for analytics; do not store actual 
+typed characters or passwords. 
+• For objective questions, report interaction counts and timing metrics, not the content of every keystroke. 
+• Clearly disclose analytics collection in the student test instructions/privacy notice and restrict access to authorised 
+staff. 
+• Avoid collecting sensitive device data that is not needed for assessment integrity. 
+7. Reports, Analytics & Leaderboard 
+7.1 Student-wise Report 
+• Student identity, test name, batch, attempt number, start/end time, duration and submission type 
+(manual/auto/timeout). 
+• Total score, percentage, correct/incorrect/unanswered count, pass/fail status and rank where applicable. 
+• Question-wise details: question, selected answer, correct answer (only if release policy allows), marks, time spent 
+and answer changes. 
+• Integrity summary: tab changes, fullscreen exits, copy/paste attempts, warnings and auto-submit reason. 
+• Keyboard interaction count and question-wise time analytics, where enabled. 
+7.2 Admin Reports & Exports 
+• Generate downloadable PDF reports for individual students, a test, a batch and overall performance. 
+• Export tabular results to CSV/Excel for further analysis. 
+• Filters by date, course, batch, test, level, student and status. 
+• Charts for score distribution, average score, pass percentage, question difficulty and completion rates. 
+• Printable report layout with institute branding, report generation date and unique report reference. 
+7.3 Leaderboard 
+• Rank students by score, with configurable tie-breakers such as shorter completion time or earlier submission. 
+• Support test-wise and batch-wise leaderboards; optionally hide student names or show only partial identifiers. 
+• Show leaderboard only after the configured release time; admins can disable it per test. 
+• Do not expose private student details or another student's detailed answer report. 
+===== PAGE 5 =====
+AUTOMORA TECH SOLUTIONS LLP  |  PRODUCT REQUIREMENTS DOCUMENT 
+AUTOMATE  •  INNOVATE  •  ELEVATE     |     Developer Discussion Draft 
+8. Advanced Security Architecture & Penetration Testing 
+8.1 Security Engineering & Threat Modelling 
+• Apply a secure-by-design development approach across the React.js frontend, Node.js/Express.js backend, 
+MongoDB database, hosting environment and all integrated services. 
+• Prepare and maintain a threat model covering the Admin portal, Student portal, authentication, assessment lifecycle, 
+question bank, reporting, file uploads, APIs, database, deployment pipeline and third-party integrations. 
+• Identify sensitive assets and trust boundaries, including student personal data, credentials, session tokens, question 
+banks, answer keys, test papers, attempt records, marks, reports and audit logs. 
+• Maintain a documented attack-surface inventory of public routes, API endpoints, administrative functions, upload 
+handlers, background jobs, dependencies and externally reachable infrastructure. 
+• Use OWASP Application Security Verification Standard (ASVS) 5.0.0 as the application security verification baseline 
+and OWASP API Security Top 10 as the API risk reference. 
+8.2 Identity, Authentication & Account Protection 
+• Enforce secure authentication for the two permitted roles only: Admin and Student. No additional Super Admin or 
+Test Manager role will exist. 
+• Require multi-factor authentication for Admin accounts, preferably using authenticator-app TOTP or passkeys where 
+supported. Provide secure recovery procedures that do not bypass account verification. 
+• Store passwords only with Argon2id or a suitably configured bcrypt password hash and unique salts. Never store, 
+log, email or display plaintext passwords. 
+• Use secure password reset tokens that are random, single-use, short-lived, stored safely and invalidated 
+immediately after use. Do not reveal whether an email address or student ID exists during login or recovery. 
+• Apply login throttling, progressive delays and risk-based temporary lockouts against brute-force, password spraying 
+and credential-stuffing attempts, while avoiding easy denial-of-service against student accounts. 
+• Invalidate active sessions after password changes, account deactivation, credential recovery or suspected 
+compromise. Provide Admin with a controlled way to revoke a student's active sessions. 
+• Protect against account enumeration, user-ID guessing and authentication bypass through consistent responses, 
+server-side validation and security event monitoring. 
+8.3 Session, Token & Browser Security 
+• Use secure, unpredictable session identifiers. Store browser session credentials in Secure, HttpOnly and 
+appropriately configured SameSite cookies; do not store long-lived authentication tokens in localStorage or 
+sessionStorage. 
+• Rotate session identifiers after login, privilege-sensitive actions and re-authentication. Enforce idle timeout, absolute 
+session lifetime, logout invalidation and server-side revocation. 
+• Implement CSRF protection for state-changing requests, validate Origin/Referer where appropriate, and use 
+SameSite cookie controls as an additional layer rather than the only defence. 
+• Apply a restrictive Content Security Policy (CSP), HSTS, X-Content-Type-Options, frame-ancestors/clickjacking 
+protection, Referrer-Policy and a suitable Permissions-Policy. 
+• Prevent clickjacking, open redirects, insecure direct navigation and unsafe post-login redirect parameters. Validate 
+redirect destinations against an explicit allowlist. 
+• Configure CORS with exact trusted origins, required methods and headers only. Never use wildcard origins with 
+credentialed requests. 
+8.4 API Authorisation & Access-Control Hardening 
+• Enforce authentication and authorisation on every protected API endpoint on the server. Hiding a button or route in 
+React must never be treated as access control. 
+===== PAGE 6 =====
+AUTOMORA TECH SOLUTIONS LLP  |  PRODUCT REQUIREMENTS DOCUMENT 
+AUTOMATE  •  INNOVATE  •  ELEVATE     |     Developer Discussion Draft 
+• Apply object-level authorisation to every student, batch, test, question, attempt, report and file identifier. A student 
+must never access another student's records by changing an ID, URL, request body or API parameter. 
+• Apply function-level authorisation so Student accounts cannot invoke Admin operations, even when calling 
+endpoints directly or modifying HTTP methods and request payloads. 
+• Apply property-level authorisation and strict allowlisted request schemas to prevent mass assignment, privilege-field 
+modification, hidden-field exposure and over-posting. 
+• Use deny-by-default permissions and centralised authorisation middleware. Validate ownership and role on every 
+read, create, update, export, download and delete operation. 
+• Protect against IDOR/BOLA, broken function-level authorisation, forced browsing, parameter tampering, HTTP 
+method tampering and insecure object references. 
+• Return only the minimum data required by the current user and screen. Never expose answer keys, correct options, 
+scoring rules, private student information or internal security metadata before release is permitted. 
+• Use pagination limits, field allowlists and response schemas to prevent excessive data exposure and API resource 
+abuse. 
+8.5 Injection & Application-Layer Attack Prevention 
+• Prevent NoSQL injection by validating request types and schemas, rejecting unexpected operators and never 
+passing untrusted objects directly into MongoDB query filters or update expressions. 
+• Use strict input validation, output encoding and context-aware sanitisation to prevent reflected, stored and DOM-
+based cross-site scripting (XSS). Treat all student-submitted content as untrusted. 
+• Prevent prototype pollution by validating object keys, avoiding unsafe deep-merge patterns and using safe object 
+construction and update logic. 
+• Prevent server-side request forgery (SSRF) by restricting outbound network requests, validating destinations, 
+blocking access to loopback/private/link-local and cloud metadata ranges, and disabling redirects or revalidating 
+every redirect hop where URL fetching is required. 
+• Prevent command injection, path traversal, unsafe file path construction, template injection, expression injection and 
+unsafe deserialisation. Avoid shell execution for user-controlled input. 
+• Use parameterised or safely constructed database operations, strict type checks, bounded regular expressions and 
+safe error handling to reduce injection and ReDoS risks. 
+• Validate and normalise input on the server regardless of frontend validation. Apply maximum lengths, allowed 
+formats, enumerated values and request-body size limits. 
+8.6 Exam, Question Bank & Assessment Integrity Security 
+• Keep correct answers, answer explanations, marking rules, question selection logic and scoring calculations 
+exclusively on the server until the configured result-release policy allows disclosure. 
+• Generate a fixed, server-side attempt snapshot when a student starts a test. Later edits to the question bank or test 
+configuration must not silently change an active attempt. 
+• Use server-authoritative start time, end time, duration, attempt status and submission state. Never trust the browser 
+clock, client-calculated marks or client-provided submission timestamps. 
+• Implement an explicit attempt state machine and atomic server-side transitions to prevent duplicate submissions, 
+replayed requests, parallel attempt creation, race conditions and time-extension abuse. 
+• Make answer-save and submission operations authenticated, authorised, validated and idempotent. Reject updates 
+after expiry or final submission, except through a controlled, audited Admin action. 
+• Bind every answer update to the authenticated student, assigned test, active attempt, permitted question and valid 
+attempt state. Reject attempts to submit answers for unassigned tests or other students. 
+• Randomise question and option order on the server where configured. Ensure the generated question set and 
+ordering remain consistent throughout the student's attempt. 
+===== PAGE 7 =====
+AUTOMORA TECH SOLUTIONS LLP  |  PRODUCT REQUIREMENTS DOCUMENT 
+AUTOMATE  •  INNOVATE  •  ELEVATE     |     Developer Discussion Draft 
+• Apply server-side negative marking, scoring and pass/fail calculations. Do not accept marks, correct-answer flags or 
+result totals supplied by the browser. 
+• Protect test start, answer-save, extension, resume and submit endpoints against replay, automation abuse, 
+excessive requests and concurrent-session conflicts. 
+• Record tamper-evident attempt events for login, start, answer changes, navigation, fullscreen exits, tab changes, 
+warnings, resume, timeout and final submission. 
+8.7 File Upload, Download & Report Security 
+• Validate file uploads using extension allowlists, MIME checks and file-signature inspection. Enforce strict size limits, 
+safe filenames and per-user authorisation. 
+• Store uploaded files outside the public web root or in private object storage. Serve files through authorised, short-
+lived download links or controlled backend endpoints. 
+• Scan uploaded files for malware where supported. Reject executable, script, archive and active-content formats 
+unless there is a documented business need and safe processing path. 
+• Prevent path traversal, arbitrary file read/write, insecure direct file access and unauthorised replacement of question 
+media or student documents. 
+• Protect PDF and CSV exports against unauthorised access, bulk scraping and data leakage. Escape spreadsheet 
+cells that could be interpreted as formulas when exported to CSV/Excel. 
+• Ensure generated reports are accessible only to the relevant Admin or the student whose report is being viewed, 
+according to release settings. 
+8.8 Infrastructure, Database & Network Security 
+• Enforce HTTPS/TLS for all public traffic and service-to-service communication. Disable obsolete protocol versions 
+and weak cipher configurations. 
+• Keep MongoDB inaccessible from the public internet. Restrict database connectivity to the application network and 
+authorised administration paths. 
+• Use separate least-privilege database credentials for application runtime, migrations, backups and administration. 
+The application account must not have unnecessary database-wide privileges. 
+• Encrypt sensitive data in transit and protect backups and stored secrets at rest. Manage encryption keys separately 
+from the data they protect. 
+• Store secrets in environment-specific secret management, never in source code, frontend bundles, Git repositories, 
+logs or public configuration files. Rotate credentials when exposure is suspected. 
+• Use network segmentation, restrictive inbound/outbound firewall rules, hardened server configuration, minimal 
+exposed ports and secure administrative access. 
+• Keep the operating system, Node.js runtime, MongoDB, reverse proxy, packages and deployment images patched. 
+Remove unused services, default accounts, sample routes and debug interfaces. 
+• Use a Web Application Firewall (WAF), edge-level rate limiting and suitable DDoS protections where supported by 
+the hosting provider. These controls supplement, but do not replace, secure application code. 
+• Maintain encrypted, access-controlled backups and regularly test restoration. Protect backup credentials and 
+prevent ordinary application accounts from deleting backup copies. 
+8.9 Abuse Prevention, Availability & Resource Controls 
+• Apply per-account, per-IP and per-endpoint rate limits to authentication, password recovery, test start, answer 
+saving, submission, search, exports and other sensitive operations. 
+• Set request-body, upload, pagination, query execution and processing-time limits. Reject malformed or excessively 
+large requests before expensive processing. 
+• Protect against brute-force activity, automated account creation, scraping, credential stuffing, test enumeration and 
+abusive bulk export attempts. 
+===== PAGE 8 =====
+AUTOMORA TECH SOLUTIONS LLP  |  PRODUCT REQUIREMENTS DOCUMENT 
+AUTOMATE  •  INNOVATE  •  ELEVATE     |     Developer Discussion Draft 
+• Use queues and bounded background processing for report generation, imports and other expensive operations so 
+a single user cannot exhaust application resources. 
+• Apply concurrency controls to prevent multiple active attempts where the test policy permits only one. Handle 
+simultaneous requests safely and consistently. 
+• Monitor availability, error rates, unusual traffic, resource exhaustion and repeated security failures. Define 
+operational alerts and a recovery procedure for service disruption during live exams. 
+8.10 Logging, Monitoring & Incident Response 
+• Maintain centralised security logs for authentication events, failed access checks, Admin actions, policy changes, 
+exports, account changes, suspicious API activity and assessment-integrity events. 
+• Record who performed an action, what resource was affected, when it occurred, the result and relevant request 
+correlation identifiers. Avoid logging passwords, session tokens, answer secrets or unnecessary personal data. 
+• Protect audit records against unauthorised modification and deletion. Restrict log access and define retention 
+periods appropriate to the institute's privacy and operational requirements. 
+• Alert on repeated login failures, privilege escalation attempts, IDOR-like access denials, abnormal exports, 
+unexpected Admin activity, suspicious concurrent sessions and unusual exam behaviour. 
+• Maintain an incident response procedure covering detection, containment, credential/session revocation, evidence 
+preservation, recovery and communication with the institute. 
+• Synchronise server clocks using a trusted time source so security events and exam timelines can be correlated 
+accurately. 
+8.11 Secure Development & Dependency Management 
+• Use code review and security-focused development practices for authentication, authorisation, exam state 
+transitions, file handling, reporting and all sensitive API routes. 
+• Run static application security testing (SAST), software composition/dependency analysis (SCA), secret scanning 
+and lint/security checks in the development and deployment pipeline. 
+• Maintain a software bill of materials (SBOM) or equivalent dependency inventory and review direct and transitive 
+packages for known vulnerabilities, abandoned packages and suspicious updates. 
+• Pin and review production dependencies, remove unused packages and apply security updates through a controlled 
+process. Do not blindly install unverified packages or execute untrusted build scripts. 
+• Separate development, testing and production environments. Production data and secrets must not be copied into 
+development environments without approved protection and sanitisation. 
+• Disable debug mode, stack traces, verbose errors, source maps containing secrets and development endpoints in 
+production. Return generic client errors while retaining safe diagnostic detail in protected logs. 
+8.12 Dedicated Penetration Testing & Security Verification 
+• Conduct a documented security assessment before production launch and repeat it after major authentication, API, 
+exam-engine, infrastructure or permission changes. 
+• Perform authenticated testing using both Admin and Student accounts, including tests for role boundary bypass, 
+horizontal privilege escalation and vertical privilege escalation. 
+• Test the complete API attack surface for BOLA/IDOR, broken authentication, broken function-level authorisation, 
+property-level exposure, mass assignment, rate-limit weaknesses and sensitive business-flow abuse. 
+• Assess common web vulnerabilities including SQL/NoSQL injection, XSS, CSRF, SSRF, path traversal, command 
+injection, insecure file upload, clickjacking, open redirects, security misconfiguration and information disclosure. 
+• Test exam-specific abuse cases including answer-key leakage, question enumeration, test access before 
+assignment, attempt replay, parallel attempts, timer manipulation, answer modification after expiry, duplicate 
+submission and race conditions. 
+• Test session handling, cookie flags, token lifecycle, password recovery, MFA enforcement, session fixation, logout 
+invalidation, account lockout and concurrent login behaviour. 
+===== PAGE 9 =====
+AUTOMORA TECH SOLUTIONS LLP  |  PRODUCT REQUIREMENTS DOCUMENT 
+AUTOMATE  •  INNOVATE  •  ELEVATE     |     Developer Discussion Draft 
+• Test resource exhaustion and abuse controls using safe, rate-controlled scenarios in an authorised non-production 
+environment. Production denial-of-service testing must not be performed without explicit written approval and a 
+controlled plan. 
+• Use a combination of manual penetration testing and suitable automated tools such as Burp Suite and OWASP 
+ZAP, together with dependency, configuration and infrastructure scanning. 
+• Map security verification to OWASP ASVS 5.0.0 and API testing to the OWASP API Security Top 10. Record 
+findings with severity, affected asset, evidence, business impact, remediation and retest status. 
+• Resolve critical and high-risk findings before launch. Re-test fixes and verify that remediation has not introduced 
+regressions. Document accepted residual risks and obtain explicit client approval where applicable. 
+• Penetration testing must be performed only against systems owned by the project or covered by written 
+authorisation. Testing must be scoped, logged and conducted without disrupting live student examinations. 
+8.13 Security Limitations & Honest Anti-Cheating Expectations 
+• Browser-based controls can detect and deter selected actions but cannot guarantee prevention of cheating, use of a 
+second device, external assistance, operating-system-level activity or every browser bypass. 
+• Treat fullscreen exits, tab changes and clipboard events as policy signals rather than conclusive proof of 
+misconduct. Preserve event timelines for authorised review. 
+• Security controls must not interfere unnecessarily with assistive technology, accessibility features or legitimate 
+browser behaviour. Clearly disclose relevant monitoring to students before an exam. 
+• Do not claim the platform is impossible to hack or fully immune to penetration testing. Security is maintained through 
+layered controls, verification, monitoring, patching and continuous improvement. 
+9. Suggested Core Screens 
+Admin panel Student portal 
+Admin login / password reset Student login / password reset 
+Dashboard & activity summary Student dashboard / assigned tests 
+Student & batch management Test instructions & acknowledgement 
+Question bank & level manager Fullscreen test-taking interface 
+Test builder & preview Question navigation / timer / autosave status 
+Assignment & schedule manager Submission confirmation / permitted results 
+Reports, analytics & leaderboard Attempt history / released score 
+Security events & audit logs — 
+Settings, roles & policies — 
+ 
+10. Technology & Platform Architecture 
+The platform will be developed using the MERN stack: MongoDB for data storage, Express.js and Node.js for backend 
+services and APIs, and React.js for the user interface. The application will use a responsive web architecture with server-
+side business rules, secure authentication, protected file storage for question media, and services for report generation. 
+• The React.js frontend, Node.js/Express.js backend and MongoDB database will have clearly separated 
+responsibilities. 
+• Use server-authoritative attempt state, timers, scoring and submission. 
+• Persist answers and integrity events incrementally; use idempotent submission handling to avoid duplicate 
+submissions. 
+• Use database transactions for final scoring/submission and immutable attempt snapshots. 
+• The platform will be designed and tested for the agreed expected number of concurrent students taking 
+assessments. 
+===== PAGE 10 =====
+AUTOMORA TECH SOLUTIONS LLP  |  PRODUCT REQUIREMENTS DOCUMENT 
+AUTOMATE  •  INNOVATE  •  ELEVATE     |     Developer Discussion Draft 
+11. Platform Functionality & Quality Standards 
+• Admin can create and manage student accounts and batches, maintain the level-wise question bank, build tests, 
+and assign tests to individual students or batches. 
+• Students can securely log in, view assigned tests, read and acknowledge test rules, and complete timed 
+assessments. 
+• Answers are automatically saved to the server and the student can recover the latest saved answers after a 
+supported temporary network interruption. 
+• When the test duration expires, the server consistently finalises or auto-submits the attempt using the latest saved 
+answers. 
+• Fullscreen exits and tab/window visibility changes are recorded with timestamps, and the configured per-test policy 
+is applied. 
+• Copy, cut and paste attempts are blocked or detected where supported and recorded in the attempt history. 
+• Admin can review attempt details, the integrity event timeline, question-wise time spent and interaction counts. 
+• Student-wise, test-wise and batch-wise PDF reports, along with CSV/Excel exports, are generated with the relevant 
+assessment details. 
+• The leaderboard follows the visibility settings and tie-break rules configured for the test. 
+• Admin and Student permissions are enforced securely, answer keys remain protected, and the platform follows the 
+security and privacy requirements described in this document. 
+• The platform is tested across the agreed browsers and devices, including functional, security and concurrent-
+user/load scenarios. 
+• Admin can independently configure fullscreen-exit and tab/window-change limits for each test, with the selected 
+threshold action applied automatically. 
+• Test expiry and submission are controlled by server time, not the student's device clock or browser state. 
+• The latest saved answers remain recoverable after supported temporary connectivity interruptions, subject to the 
+test's remaining time and attempt rules. 
+12. Platform Delivery & Implementation 
+Automora Tech Solutions LLP will design and implement the platform according to the features and requirements 
+described in this document. The solution will include the Admin and Student portals, assessment workflows, configurable 
+integrity controls, analytics, reports and the MERN-stack architecture outlined above. The final commercial proposal will 
+separately specify project pricing, delivery schedule, hosting, support and any agreed third-party service costs. 
+ 
+ 
+Prepared by Automora Tech Solutions LLP 

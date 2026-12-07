@@ -1,0 +1,462 @@
+/* ==========================================================================
+   Levels — simple number, name and mentor directory
+   ========================================================================== */
+
+.levels-page .page-header {
+  margin-bottom: 18px;
+}
+
+.levels-panel {
+  overflow: hidden;
+  border: 1px solid #e2eae7;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(12, 48, 55, 0.035);
+}
+
+.levels-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 15px 18px;
+  border-bottom: 1px solid #edf3f0;
+  background:
+    radial-gradient(340px 130px at 100% 0%, rgba(201, 162, 39, 0.05), transparent 70%),
+    #ffffff;
+}
+
+.levels-toolbar__label {
+  display: block;
+  color: #0c3037;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+
+.levels-toolbar p {
+  margin-top: 2px;
+  color: #8fa3a1;
+  font-size: 8.5px;
+}
+
+.levels-search {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: 240px;
+  height: 33px;
+  padding: 0 10px;
+  border: 1px solid #e2eae7;
+  border-radius: 8px;
+  background: #f8fbfa;
+  color: #7b908f;
+}
+
+.levels-search:focus-within {
+  border-color: #bcd4cc;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(1, 63, 72, 0.07);
+}
+
+.levels-search input {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #17393e;
+  font-size: 9.5px;
+}
+
+.levels-search input::placeholder {
+  color: #9cafac;
+}
+
+.levels-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.levels-row {
+  display: grid;
+  grid-template-columns: 90px minmax(190px, 1fr) minmax(260px, 1.65fr) auto;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+  padding: 14px 18px;
+  border-top: 1px solid #edf3f0;
+  transition: background 0.14s ease;
+}
+
+.levels-row:not(.levels-row--head):hover {
+  background: #fbfdfc;
+}
+
+.levels-row--head {
+  padding-top: 10px;
+  padding-bottom: 10px;
+  border-top: 0;
+  background: #f8fbfa;
+}
+
+.levels-row--head > span {
+  color: #8fa3a1;
+  font-size: 7.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.levels-row--head > span:last-child {
+  text-align: right;
+}
+
+.level-index {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.level-index strong {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid #dce8e3;
+  border-radius: 10px;
+  background: #f1f7f4;
+  color: #013f48;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.level-index span {
+  color: #8fa3a1;
+  font-size: 7px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.level-identity {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.level-identity__mark {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: #faf5e6;
+  color: #a98419;
+}
+
+.level-identity strong {
+  overflow: hidden;
+  color: #0c3037;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.level-description {
+  display: -webkit-box;
+  overflow: hidden;
+  min-width: 0;
+  margin: 0;
+  color: #52696b;
+  font-size: 9.5px;
+  font-weight: 450;
+  line-height: 1.5;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.level-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.level-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 30px;
+  padding: 0 9px;
+  border: 1px solid #e2eae7;
+  border-radius: 7px;
+  background: #ffffff;
+  color: #52696b;
+  font-size: 8.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 0.14s ease, background 0.14s ease, color 0.14s ease;
+}
+
+.level-action:hover {
+  border-color: #cfe0d9;
+  background: #f6f9f8;
+  color: #0c3037;
+}
+
+.level-action--primary {
+  border-color: #dce8e3;
+  background: #f7fbf9;
+  color: #0d4a52;
+}
+
+.level-action--primary:hover {
+  border-color: #bcd7cb;
+  background: #eef7f2;
+  color: #002f36;
+}
+
+.levels-panel > .empty-state {
+  border-top: 1px solid #edf3f0;
+}
+
+/* Level drawer */
+
+.level-detail-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  padding: 16px;
+  border: 1px solid #e2eae7;
+  border-radius: 12px;
+  background:
+    radial-gradient(260px 120px at 100% 0%, rgba(201, 162, 39, 0.07), transparent 70%),
+    #f8fbfa;
+}
+
+.level-detail-head__number {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 48px;
+  height: 48px;
+  border: 1px solid #dce8e3;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #013f48;
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.level-detail-head > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.level-detail-head__label {
+  color: #8fa3a1;
+  font-size: 7px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.level-detail-head h3 {
+  margin-top: 2px;
+  color: #0c3037;
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 650;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+
+.level-detail-head p {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 5px;
+  color: #52696b;
+  font-size: 9.5px;
+}
+
+.level-detail-head__description {
+  display: block !important;
+  max-width: 300px;
+  line-height: 1.5;
+}
+
+.level-roster-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 18px 0 9px;
+  padding-bottom: 9px;
+  border-bottom: 1px solid #edf3f0;
+}
+
+.level-roster-head h4 {
+  color: #0c3037;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.level-roster-head p {
+  margin-top: 2px;
+  color: #8fa3a1;
+  font-size: 8.5px;
+}
+
+.level-roster-search {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 180px;
+  height: 30px;
+  padding: 0 9px;
+  border: 1px solid #e2eae7;
+  border-radius: 7px;
+  background: #ffffff;
+  color: #8fa3a1;
+}
+
+.level-roster-search input {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #17393e;
+  font-size: 9px;
+}
+
+@media (max-width: 900px) {
+  .levels-row {
+    grid-template-columns: 78px minmax(0, 1fr) minmax(0, 1.2fr) auto;
+    gap: 10px;
+    padding-inline: 14px;
+  }
+
+  .levels-row--head > span {
+    font-size: 7px;
+  }
+
+  .level-action {
+    width: 30px;
+    padding: 0;
+    justify-content: center;
+    font-size: 0;
+  }
+
+  .level-action svg:last-child {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .levels-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 9px;
+    padding: 14px;
+  }
+
+  .levels-search {
+    width: 100%;
+  }
+
+  .levels-row--head {
+    display: none;
+  }
+
+  .levels-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 10px 12px;
+    padding: 14px;
+  }
+
+  .level-index {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .level-index strong {
+    width: 36px;
+    height: 36px;
+    font-size: 12px;
+  }
+
+  .level-identity {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .level-identity__mark {
+    width: 26px;
+    height: 26px;
+  }
+
+  .level-identity strong {
+    white-space: normal;
+  }
+
+  .level-description {
+    grid-column: 1;
+    grid-row: 3;
+    -webkit-line-clamp: 3;
+  }
+
+  .level-actions {
+    grid-column: 1 / -1;
+    grid-row: 4;
+    align-items: stretch;
+    justify-content: flex-start;
+    flex-direction: row;
+    gap: 6px;
+    padding-top: 2px;
+  }
+
+  .level-action {
+    width: auto;
+    height: 28px;
+    padding: 0 8px;
+    font-size: 8px;
+  }
+
+  .level-action svg:last-child {
+    display: inline;
+  }
+
+  .level-roster-head {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .level-roster-search {
+    width: 100%;
+  }
+
+  .level-detail-head {
+    flex-wrap: wrap;
+  }
+}

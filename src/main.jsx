@@ -1,0 +1,37 @@
+import React from 'react'
+import ReactDOM from 'react-dom/client'
+import '@fontsource-variable/inter'
+import '@fontsource-variable/manrope'
+import '@fontsource/instrument-serif/latin-400-italic.css'
+import '@fontsource/chakra-petch/500.css'
+import '@fontsource/chakra-petch/600.css'
+import '@fontsource/chakra-petch/700.css'
+import '@fontsource/jetbrains-mono/400.css'
+import '@fontsource/jetbrains-mono/500.css'
+import '@fontsource/ibm-plex-mono/400.css'
+import '@fontsource/ibm-plex-mono/500.css'
+import './styles.css'
+import './styles-auth.css'
+import './styles-dashboard.css'
+import './styles-pages.css'
+import './styles-student.css'
+import './styles-blueprint.css'
+import './styles-responsive.css'
+import './styles-student-shell.css'
+import './styles-redesign.css'
+import './styles-admin.css'
+import './styles-student-redesign.css'
+import './styles-landing.css'
+import './styles-sunrise.css'
+import './styles-light.css'
+import './styles-admin-v2.css'
+import './styles-progression.css'
+import './styles-levels.css'
+import './styles-login.css'
+import App from './App'
+
+ReactDOM.createRoot(document.getElementById('root')).render(
+  <React.StrictMode>
+    <App />
+  </React.StrictMode>,
+)
